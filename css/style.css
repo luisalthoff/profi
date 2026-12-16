@@ -5,6 +5,8 @@
   --cor1: #ff7a01;
   --cor2: #be38f3;
   --cor3: #4e4e4e;
+  --cor1-text: oklch(from var(--cor1) clamp(0.18, (0.75 - l) * 1000, 0.96) 0.03 h);
+  --cor2-text: oklch(from var(--cor2) clamp(0.18, (0.62 - l) * 1000, 0.96) 0.03 h);
   --selected-color: #12a1c1;
   --text: #222222;
   --muted: #969696;
@@ -51,11 +53,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {display: none;}
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 10px;
   min-height: 54px;
   flex-shrink: 0;
   position: relative;
-  z-index: 10;
+}
+
+.top-bar h1
+{
+  color: var(--cor1-text);
+  font-size: 1.5rem;
+  padding: 20px;
 }
 
 input {

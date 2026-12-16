@@ -51,8 +51,19 @@
   flex: 1;
   overflow: hidden;
 }
+
 .view.active {
   display: flex;
+}
+
+.overlay-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
 .modal-view {
@@ -60,6 +71,10 @@
   inset: 0;
   z-index: 20;
   background: var(--bg);
+}
+
+.hidden {
+  display: none !important;
 }
 
 .icon-btn, .text-btn {

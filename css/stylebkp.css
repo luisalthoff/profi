@@ -48,7 +48,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {display: none;}
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 10px;
   min-height: 54px;
   flex-shrink: 0;
   position: relative;
