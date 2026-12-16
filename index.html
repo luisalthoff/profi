@@ -1,40 +1,123 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json">
-<title>Profi</title>
-<style>
-  @scope (main) {
-    :scope { display: grid; gap: 1lh; max-inline-size: 42ch; margin-inline: auto; padding: 1lh; --bg: #111; }
-    form { display: grid; grid-template-columns: 1fr auto; gap: .5lh; }
-    button { background: var(--bg); color: contrast-color(var(--bg)); border: 0; padding: .4lh .8lh; }
-    ul { display: grid; gap: .4lh; padding: 0; list-style: none; }
-    li { transition: opacity .2s calc(sibling-index() * 30ms); @starting-style { opacity: 0; } }
-  }
-</style>
-<main>
-  <form id="f"><input name="body" required placeholder="New notev6"><button>Add</button></form>
-  <ul id="l"></ul>
-</main>
-<script type="module">
-  navigator.serviceWorker?.register("sw.js");
-  const ref = "rrsrpuinegsugpkpjqjk";
-  const url = `https://${ref}.supabase.co` + "/rest/v1/notes";
-  const headers = { apikey: "sb_publishable_czOkclUth1KCPz9FFiw2fg_9ghWcbdG", "Content-Type": "application/json", Prefer: "return=representation" };
-  const api = async (path = "", init) => {
-    const r = await fetch(url + path, { headers, ...init });
-    const data = await r.json();
-    if (!r.ok) throw alert(`${r.status}: ${data.message || JSON.stringify(data)}`);
-    return data;
-  };
-  const row = (n) => Object.assign(document.createElement("li"), { textContent: n.body });
-  l.append(...(await api("?select=body&order=id.desc")).map(row));
-  f.onsubmit = async (e) => {
-    e.preventDefault();
-    const [n] = await api("", { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(f))) });
-    l.prepend(row(n));
-    f.reset();
-  };
-</script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supabase Notes</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 560px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #111827;
+    }
+    form {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    input {
+      flex: 1;
+      padding: 0.55rem 0.7rem;
+      font-size: 1rem;
+    }
+    button {
+      padding: 0.55rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #status {
+      min-height: 1.25rem;
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 1rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    small {
+      display: block;
+      color: #6b7280;
+      margin-top: 0.2rem;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <h1>Notes</h1>
 
+  <form id="note-form">
+    <input id="note-input" type="text" placeholder="Write a note..." required />
+    <button type="submit">Save</button>
+  </form>
+
+  <div id="status"></div>
+  <ul id="notes-list"></ul>
+
+  <script>
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById("note-form");
+    const input = document.getElementById("note-input");
+    const statusEl = document.getElementById("status");
+    const listEl = document.getElementById("notes-list");
+
+    async function loadNotes() {
+      statusEl.textContent = "Loading...";
+      const { data, error } = await db
+        .from("notes")
+        .select("id, content, created_at")
+        .order("id", { ascending: false });
+
+      if (error) {
+        statusEl.textContent = "Read error: " + error.message;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      for (const row of data) {
+        const li = document.createElement("li");
+        const text = document.createElement("div");
+        text.textContent = row.content;
+
+        const time = document.createElement("small");
+        time.textContent = new Date(row.created_at).toLocaleString();
+
+        li.append(text, time);
+        listEl.append(li);
+      }
+
+      statusEl.textContent = data.length ? "" : "No rows yet.";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const content = input.value.trim();
+      if (!content) return;
+
+      statusEl.textContent = "Saving...";
+      const { error } = await db.from("notes").insert({ content });
+
+      if (error) {
+        statusEl.textContent = "Write error: " + error.message;
+        return;
+      }
+
+      input.value = "";
+      await loadNotes();
+    });
+
+    loadNotes();
+  </script>
+</body>
+</html>
