@@ -6,22 +6,322 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profi</title>
+  <link rel="stylesheet" href="css/nav.css" />
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <h1>Notes</h1>
+  <div class="app-shell">
 
-  <form id="note-form">
+    <!-- ==================== VIEW 1: AGENDA ==================== -->
+    <div id="view-agenda" class="view active">
+      <header class="top-bar">
+        <button id="btn-open-avulsa" class="icon-btn" title="Aula Avulsa">
+          <div class="header-mask-icon icon-avulso"></div>
+        </button>
+        <h1>Agenda 15</h1>
+        <button type="button" id="btn-toggle-calendar" class="icon-btn" title="Alternar Calendário">
+          <div id="cal-toggle-mask" class="header-mask-icon icon-day"></div>
+        </button>
+      </header>
+      <div class="main-content">
+        <div class="calendar-controls">
+          <button type="button" id="btn-prev-month" class="nav-arrows">&lt;</button>
+          <button type="button" id="btn-today" class="month-picker"><span id="month-label">Dezembro 2026</span></button>
+          <button type="button" id="btn-next-month" class="nav-arrows">&gt;</button>
+        </div>
+        <section id="calendar-wrapper" class="calendar-wrapper">
+          <div id="calendar-weekdays" class="weekdays"></div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+        <section id="agenda-timeline" class="timeline"></section>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: AULA AVULSA (MODAL) ==================== -->
+    <div id="view-avulsa" class="view modal-view">
+      <header class="top-bar">
+        <button id="btn-cancel-avulsa" class="text-btn">Cancelar</button>
+        <span></span>
+        <button id="btn-save-avulsa" class="text-btn">Salvar</button>
+      </header>
+
+      <div class="avulsa-banner">
+        <img src="img/imgBWAvulsa.png" alt="Treino" />
+        <div class="banner-overlay">
+          <h2 id="avulsa-title">Aula Avulsa - 01/01/01</h2>
+        </div>
+      </div>
+
+      <div class="avulsa-body">
+        <div class="combo-input-wrap">
+          <input type="text" id="avulsa-name-input" placeholder="Nome (avulso)" autocomplete="off" />
+          <div class="combo-select-trigger">
+            <span class="combo-chevron"></span>
+            <select id="avulsa-client-select" aria-label="Selecionar aluno existente">
+              <option value=""></option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dual-wheel-card">
+          <div class="wheel-group">
+            <span class="wheel-title">HORÁRIO</span>
+            <div class="time-wheel-card">
+              <div class="ios-wheel popup-time-wheel" id="avulsa-time-wheel">
+                <div class="wheel-highlight"></div>
+                <div class="wheel-col" id="avulsa-time-col"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wheel-group">
+            <span class="wheel-title">VALOR</span>
+            <div class="time-wheel-card">
+              <div class="ios-wheel popup-time-wheel" id="avulsa-price-wheel">
+                <div class="wheel-highlight"></div>
+                <div class="wheel-col" id="avulsa-price-col"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: CLIENTES ==================== -->
+    <div id="view-clientes" class="view">
+      <header class="top-bar">
+        <span style="width:28px"></span>
+        <h1>Clientes</h1>
+        <button type="button" id="btn-add-client" class="icon-btn" title="Novo Cliente">
+          <div class="header-mask-icon icon-add"></div>
+        </button>
+      </header>
+      <div id="clients-list" class="main-content scroll-pad"></div>
+    </div>
+
+    <!-- ==================== VIEW 4: INFO (ADD/EDIT CLIENT) ==================== -->
+    <div id="view-info" class="view modal-view">      
+      <header class="top-bar">
+        <button type="button" id="btn-back-info" class="icon-chevron-back">&lt;</button>
+        <h1>Info</h1>
+        <span style="width: 28px;"></span>
+      </header>
+      <div class="main-content scroll-pad">
+        <div class="info-avatar-row">
+          <div class="foto-cards" id="info-foto" role="img" aria-label="Client icon"></div>
+          <label class="color-picker-btn" id="info-color-btn" title="Escolher cor do aluno">
+            <input type="color" id="info-color-input" value="#00B2E3" />
+            <!--span class="color-wheel-ring"></span-->
+          </label>
+        </div>
+        <input type="text" id="info-name" class="form-input" placeholder="Nome" />
+        
+        <div class="form-row-split phone-row-wrap">
+          <span id="info-country-code" class="prefix">+55</span>
+          <input type="tel" id="info-phone" placeholder="(99) 99999-9999" inputmode="numeric" />
+          <button type="button" id="info-flag-btn" class="flag-picker-btn" aria-label="Selecionar país">
+            <span id="info-flag-emoji">🇧🇷</span>
+          </button>
+
+          <!-- Custom iOS-style Country Dropdown Menu -->
+          <div id="country-dropdown" class="country-dropdown hidden"></div>
+        </div>
+
+        <div class="form-row-split">
+          <span>Valor-Aula</span>
+          <select id="info-rate" class="inline-select"></select>
+        </div>
+
+        <div id="info-weekdays-box" class="weekdays-schedule-card"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 5: FECHAMENTO ==================== -->
+    <div id="view-fechamento" class="view">
+      <header class="top-bar">
+        <span style="width:28px"></span>
+        <h1>Fechamento</h1>
+        <span style="width:28px"></span>
+      </header>
+
+      <div class="main-content scroll-pad">
+        <!-- Segmented Control -->
+        <div class="segmented-control">
+          <button class="seg-btn active" data-mode="mes">Mês</button>
+          <button class="seg-btn" data-mode="ano">Ano</button>
+          <button class="seg-btn" data-mode="datas">Datas</button>
+        </div>
+
+        <!-- Filter Controls -->
+        <div id="filter-mes" class="filter-panel active">
+          <div class="ios-wheel single-wheel">
+            <div class="wheel-highlight"></div>
+            <div class="wheel-col" id="fechamento-month-col"></div>
+          </div>
+        </div>
+
+        <div id="filter-ano" class="filter-panel">
+          <div class="ios-wheel single-wheel">
+            <div class="wheel-highlight"></div>
+            <div class="wheel-col" id="fechamento-year-col"></div>
+          </div>
+        </div>
+
+        <div id="filter-datas" class="filter-panel date-range-box">
+          <input type="date" id="fechamento-start-date" />
+          <span>até</span>
+          <input type="date" id="fechamento-end-date" />
+        </div>
+
+        <!-- Client Billing Accordions -->
+        <div id="fechamento-list" class="fechamento-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 6: AJUSTES ==================== -->
+    <div id="view-ajustes" class="view">
+      <header class="top-bar">
+        <span style="width:28px"></span>
+        <h1>Ajustes</h1>
+        <span style="width:28px"></span>
+      </header>
+
+      <div class="main-content scroll-pad">
+
+        <div class="settings-row">
+          <span>Cor Principal (Topo)</span>
+          <input type="color" id="set-cor1" class="theme-color-input" />
+        </div>
+
+        <div class="settings-row">
+          <span>Cor Secundária (Destaques)</span>
+          <input type="color" id="set-cor2" class="theme-color-input" />
+        </div>
+
+        <div class="settings-row">
+          <span>Cor Terciária (Apoio)</span>
+          <input type="color" id="set-cor3" class="theme-color-input" />
+        </div>
+
+        <button type="button" id="btn-reset-colors" class="settings-row clickable reset-colors-row">
+          <span>Restaurar Cores Padrão</span>
+          <span class="reset-badge">↺</span>
+        </button>
+        
+        <div class="settings-row">
+          <span>Valor-Aula</span>
+          <select id="set-default-rate" class="inline-select teal-text"></select>
+        </div>
+
+        <div class="settings-row">
+          <span>Tempo-Aula (minutos)</span>
+          <button id="set-duration-btn" class="duration-badge">60</button>
+        </div>
+
+        <div class="settings-row">
+          <span>Finais de Semana</span>
+          <label class="ios-switch">
+            <input type="checkbox" id="set-weekends" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button id="btn-edit-msg-fechamento" class="settings-row clickable">
+          <span>Texto Fechamento</span>
+          <span class="chevron">&gt;</span>
+        </button>
+
+        <button id="btn-edit-msg-aniversario" class="settings-row clickable">
+          <span>Texto Aniversários</span>
+          <span class="chevron">&gt;</span>
+        </button>
+
+        <div class="settings-row">
+          <span>Nome do Treinador(a)</span>
+          <input type="text" id="set-trainer-name" class="inline-text-right" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MESSAGE TEMPLATE EDITOR ==================== -->
+    <div id="msg-modal" class="overlay-modal hidden">
+      <div class="modal-card">
+        <h3 id="msg-modal-title">Editar Mensagem</h3>
+        <textarea id="msg-modal-textarea" rows="4"></textarea>
+        <div class="modal-actions">
+          <button id="btn-close-msg-modal" class="btn-secondary">Cancelar</button>
+          <button id="btn-save-msg-modal" class="btn-primary">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM REMOVE AULA AVULSA ==================== -->
+    <div id="avulsa-delete-modal" class="overlay-modal hidden">
+      <div class="modal-card">
+        <h3>Remover aula avulsa?</h3>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-del-avulsa" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-confirm-del-avulsa" class="btn-danger">Remover</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SHARED TIME WHEEL PICKER ==================== -->
+    <div id="time-wheel-modal" class="overlay-modal hidden">
+      <div class="wheel-modal-stack">
+        <span id="time-wheel-day-label" class="wheel-title"></span>
+        <div class="time-wheel-card">
+          <div class="ios-wheel popup-time-wheel">
+            <div class="wheel-highlight"></div>
+            <div class="wheel-col" id="shared-day-wheel-col"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-item active" data-target="view-agenda">
+        <div class="nav-mask-icon icon-agenda"></div>
+        <span class="nav-label">AGENDA</span>
+      </button>
+      <button class="nav-item" data-target="view-clientes">
+        <div class="nav-mask-icon icon-clientes"></div>
+        <span class="nav-label">CLIENTES</span>
+      </button>
+      <button class="nav-item" data-target="view-fechamento">
+        <div class="nav-mask-icon icon-fechamento"></div>
+        <span class="nav-label">FECHAMENTO</span>
+      </button>
+      <button class="nav-item" data-target="view-ajustes">
+        <div class="nav-mask-icon icon-ajustes"></div>
+        <span class="nav-label">AJUSTES</span>
+      </button>
+    </nav>
+  </div>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
+
+
+
+<!--
+
+
+<div id="note-form">
     <input id="note-input" type="text" placeholder="Write a note..." required />
-    <button type="submit">Save</button>
-    <button id="fora">out</button>
-  </form>
+    <button type="submit">Gravar</button>
+    <button type= "button" id="fora">out</button>
+  </div>
 
   <div id="status"></div>
   <ul id="notes-list"></ul>
   
-  <script src="js/app.js"></script>
 
-  </body>
-</html>
+-->
+
+
+

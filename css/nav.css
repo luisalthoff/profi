@@ -1,0 +1,133 @@
+.bottom-nav
+{  display: flex;
+  border-top: 1px solid var(--border);
+  background: var(--corV);
+  padding: 6px 0;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: var(--cor2);
+}
+
+.nav-label {
+  font-size: 0.6rem;
+}
+
+.nav-mask-icon {
+  width: 34px;
+  height: 34px;
+  background-color: var(--muted);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: background-color 0.2s ease;
+  margin-bottom: 2px;
+}
+
+.nav-item.active .nav-mask-icon {
+  background-color: var(--cor2);
+}
+
+.view 
+{
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+.view.active {
+  display: flex;
+}
+
+.modal-view {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--bg);
+}
+
+.icon-btn, .text-btn {
+  background: none;
+  border: none;
+  color: var(--cor1-text);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.icon-chevron-back {
+  background: none;
+  border: none;
+  color: var(--cor1-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.header-mask-icon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--cor1-text);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.icon-avulso {
+  -webkit-mask-image: url('../img/avulso.png');
+  mask-image: url('../img/avulso.png');
+}
+.icon-day {
+  -webkit-mask-image: url('../img/day.png');
+  mask-image: url('../img/day.png');
+}
+.icon-cal {
+  -webkit-mask-image: url('../img/cal.png');
+  mask-image: url('../img/cal.png');
+}
+.icon-add {
+  -webkit-mask-image: url('../img/add.png');
+  mask-image: url('../img/add.png');
+
+}
+.icon-agenda {
+  -webkit-mask-image: url('../img/agenda.png');
+  mask-image: url('../img/agenda.png');
+}
+.icon-clientes {
+  -webkit-mask-image: url('../img/clientes.png');
+  mask-image: url('../img/clientes.png');
+}
+.icon-fechamento {
+  -webkit-mask-image: url('../img/fechamento.png');
+  mask-image: url('../img/fechamento.png');
+}
+.icon-ajustes {
+  -webkit-mask-image: url('../img/ajustes.png');
+  mask-image: url('../img/ajustes.png');
+}
+
+.nav-arrows {
+  background: none;
+  border: none;
+  color: var(--cor2);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
