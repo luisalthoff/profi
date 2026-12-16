@@ -8,6 +8,8 @@
     const input = document.getElementById("note-input");
     const statusEl = document.getElementById("status");
     const listEl = document.getElementById("notes-list");
+    const bot = document.getElementById("fora");
+    
 
     async function loadNotes() {
       statusEl.textContent = "Loading...";
@@ -37,6 +39,7 @@
       statusEl.textContent = data.length ? "" : "No rows yet.";
     }
 
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const content = input.value.trim();
@@ -52,6 +55,11 @@
 
       input.value = "";
       await loadNotes();
+    });
+
+
+    form.addEventListener("click", (e) => {
+      console.log("TESTA");
     });
 
     loadNotes();
