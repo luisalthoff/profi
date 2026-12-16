@@ -1,0 +1,52 @@
+
+
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #111827;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input {
+  flex: 1;
+  padding: 0.55rem 0.7rem;
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#status {
+  min-height: 1.25rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+small {
+  display: block;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+  
