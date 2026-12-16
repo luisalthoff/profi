@@ -1,14 +1,13 @@
+
 {
   "name": "profi",
   "short_name": "profi",
-  "description": "Controle Mensal de Alunos",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#00ff00",
-  "theme_color": "#00ff00",
-  "icons": [
+  "icons": 
+  [
     {
       "src": "img/i192.png",
       "sizes": "192x192",
