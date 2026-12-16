@@ -19,7 +19,7 @@
 </main>
 <script type="module">
   navigator.serviceWorker?.register("sw.js");
-  const url = "https://rrsrpuinegsugpkpjqjk.supabase.co";
+  const url = "https://supabase.co";
   const headers = { apikey: "sb_publishable_czOkclUth1KCPz9FFiw2fg_9ghWcbdG", "Content-Type": "application/json", Prefer: "return=representation" };
   const api = async (path = "", init) => {
     const r = await fetch(url + path, { headers, ...init });
