@@ -4,6 +4,17 @@ const ASSETS =
 [
   "./",
   "index.html",
+  "css/agenda.css",
+  "css/base.css",
+  "css/views.css",
+  "css/wheels.css",
+  "js/app.js",
+  "js/agenda.js",
+  "js/clientes.js",
+  "js/fechamento.js",
+  "js/state.js",
+  "js/supabase.js",
+  "js/utils.js",
   "img/i192.png",
   "img/i512.png",
   "img/avulso.png",
@@ -67,17 +78,4 @@ self.addEventListener("fetch", (e) =>
 });
 
 
-/*
-"css/agenda.css",
-  "css/base.css",
-  "css/views.css",
-  "css/wheels.css",
-  "js/app.js",
-  "js/agenda.js",
-  "js/clientes.js",
-  "js/fechamento.js",
-  "js/state.js",
-  "js/supabase.js",
-  "js/utils.js",
   
-  */

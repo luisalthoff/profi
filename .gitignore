@@ -4,10 +4,4 @@ node_modules/
 dist/
 .ignore/
 puxi.sh
-
-img/
-supabase/
-css/
-/js
-
-
+.vscode/

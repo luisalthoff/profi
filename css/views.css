@@ -1,0 +1,541 @@
+/* ============================================================================
+   VIEW 3: CLIENTES CARDS & SWIPE ACTIONS
+   ============================================================================ */
+.client-swipe-container {
+  position: relative;
+  overflow: hidden;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+}
+
+.client-delete-action {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 88px;
+  background: #ff3b30;
+  color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.client-card-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  z-index: 2;
+  transition: transform 0.22s ease;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.client-card {
+  flex: 1;
+  border-radius: 14px;
+  padding: 20px 18px 14px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.card-main-row h3 {
+  font-size: 1.5rem;
+}
+
+.card-days-row {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+.card-days-row span {
+  display: block;
+  margin-top: 3px;
+}
+
+.card-outer-chevron {
+  padding-left: 8px;
+  color: var(--cor2);
+  font-weight: 700;
+  background: none;
+}
+
+.foto-cards {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  -webkit-mask-image: url('../img/foto.png');
+  mask-image: url('../img/foto.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* ============================================================================
+   VIEW 4: INFO (CLIENT FORM, PHONE PICKER & SCHEDULE)
+   ============================================================================ */
+.info-avatar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.color-picker-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #00B2E3;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.color-picker-btn:active {
+  transform: scale(0.94);
+}
+
+.color-picker-btn input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.phone-row-wrap {
+  position: relative;
+}
+
+.flag-picker-btn {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.country-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 265px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  z-index: 40;
+  padding: 6px 0;
+}
+
+.country-option {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f2f2f7;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.country-option:last-child {
+  border-bottom: none;
+}
+
+.country-option:active {
+  background: var(--bg-soft);
+}
+
+.country-check {
+  width: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.country-flag {
+  font-size: 1.25rem;
+}
+
+.country-label {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.weekdays-schedule-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.schedule-day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  min-height: 40px;
+}
+
+.day-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--cor2);
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.day-pill-btn.active {
+  background: var(--cor2);
+  color: var(--cor2-text);
+}
+
+.day-time-badge {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.day-time-badge.editing {
+  background-color: var(--cor2);
+  color: var(--cor2-text);
+}
+
+/* ============================================================================
+   VIEW 5: FECHAMENTO (BILLING & SUMMARY)
+   ============================================================================ */
+.segmented-control {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.seg-btn {
+  flex: 1;
+  border: none;
+  background: #fff;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: var(--cor2);
+  color: var(--cor2-text);
+}
+
+.filter-panel {
+  display: none;
+}
+
+.filter-panel.active {
+  display: block;
+}
+
+.date-range-box {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.date-range-box.active {
+  display: flex;
+}
+
+.date-range-box input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.fechamento-summary {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.summary-card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.summary-card.received {
+  background: #eafaf0;
+  border-color: #b7ebc6;
+}
+
+.summary-card.pending {
+  background: #fff4eb;
+  border-color: #ffd8b8;
+}
+
+.summary-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.summary-card.received .summary-val {
+  color: #1e9e3a;
+  font-size: 1.15rem;
+}
+
+.summary-card.pending .summary-val {
+  color: #e65c00;
+  font-size: 1.15rem;
+}
+
+.fechamento-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fechamento-row .pay-badge {
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+.fechamento-group {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.fechamento-group.is-paid .fechamento-bar {
+  opacity: 0.82;
+}
+
+.fechamento-bar {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.bar-main-text {
+  flex: 1;
+  padding-right: 8px;
+}
+
+.bar-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-chevron {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.fechamento-group.is-open .bar-chevron {
+  transform: rotate(90deg);
+}
+
+.fechamento-details {
+  display: none;
+  padding: 10px 16px 14px;
+}
+
+.fechamento-details.open {
+  display: block;
+}
+
+.details-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.paid-date-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.share-whatsapp-btn {
+  background: none;
+  border: none;
+  color: var(--cor2);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.fechamento-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.fechamento-line:last-child {
+  border-bottom: none;
+}
+
+.line-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-dot {
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-block;
+}
+
+.pay-badge {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pay-badge:active {
+  transform: scale(0.9);
+}
+
+/* ============================================================================
+   VIEW 6: AJUSTES (SETTINGS & SWITCHES)
+   ============================================================================ */
+.settings-row.clickable {
+  cursor: pointer;
+  text-align: left;
+}
+
+.reset-colors-row {
+  color: var(--cor2);
+  justify-content: space-between;
+}
+
+.reset-badge {
+  font-size: 1.2rem;
+}
+
+.theme-color-input {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.duration-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--cor2);
+  background: #fff;
+  cursor: pointer;
+}
+
+.inline-text-right {
+  border: none;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--cor2);
+  outline: none;
+}
+
+.ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 28px;
+}
+
+.ios-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #e5e5ea;
+  border-radius: 28px;
+  transition: 0.25s;
+  cursor: pointer;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 24px;
+  width: 24px;
+  left: 2px;
+  bottom: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.25s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+input:checked + .slider {
+  background: #34c759;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
