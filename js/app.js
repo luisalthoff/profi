@@ -447,7 +447,6 @@ function setupFechamentoControls()
   document.getElementById('fechamento-end-date').addEventListener('change', renderFechamento);
 }
 
-/* setupAjustesControls
 function setupAjustesControls()
 {
   ["cor1", "cor2", "cor3"].forEach((key) => 
@@ -467,7 +466,7 @@ function setupAjustesControls()
         saveSettings({ [key]: e.target.value });
       });
   });
-*/
+
 
 
 async function loadAllData()
