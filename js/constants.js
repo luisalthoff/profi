@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://rrsrpuinegsugpkpjqjk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_czOkclUth1KCPz9FFiw2fg_9ghWcbdG";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const XUPA = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const COUNTRIES = [
   { flag: "🇧🇷", code: "+55", name: "Brasil", mask: "(##) #####-####" },
@@ -56,7 +56,6 @@ const COUNTRIES = [
   { flag: "🇺🇾", code: "+598", name: "Uruguai", mask: "# ### ## ##" },
   { flag: "🇻🇪", code: "+58", name: "Venezuela", mask: "###-#######" },
 ];
-
 const DAY_KEYS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
 const MONTH_SHORT = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
 const STATUS_CYCLE = ["⚪️", "🟢", "🔵", "🔴"];
@@ -85,6 +84,13 @@ const WHEEL_TIMES =
 ];
 
 const WHEEL_PRICES = Array.from({ length: 200 }, (_, i) => i * 5); // R$ 0 to R$ 300
+
+const DEFAULT_COLORS =
+{
+  cor1: getCssVar("--cor1"),
+  cor2: getCssVar("--cor2"),
+  cor3: getCssVar("--cor3"),
+};
 
 const state = 
 {
@@ -117,9 +123,11 @@ const state =
 };
 
 
-function buildWheel(colEl, items, formatter = v => v)
+function getCssVar(name)
 {
-  colEl.innerHTML = items.map(v => `<div class="wheel-item" data-val="${v}">${formatter(v)}</div>`).join('');
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
 }
 
 function getCardColor()
@@ -133,4 +141,32 @@ function setCardColor(color)
 {
   document.documentElement.style.setProperty("--card-color", color);
   state.cardColor = color;
+}
+
+function applyThemeColors() {
+  const root = document.documentElement.style;
+  const cor1 = state.settings.cor1 || DEFAULT_COLORS.cor1;
+  const cor2 = state.settings.cor2 || DEFAULT_COLORS.cor2;
+  const cor3 = state.settings.cor3 || DEFAULT_COLORS.cor3;
+
+  root.setProperty("--cor1", cor1);
+  root.setProperty("--cor1-text", getContrastColor(cor1));
+  root.setProperty("--cor2", cor2);
+  root.setProperty("--cor2-text", getContrastColor(cor2));
+  root.setProperty("--cor3", cor3);
+
+  const metaTheme = document.getElementById("meta-theme-color");
+  if (metaTheme) metaTheme.setAttribute("content", cor1);
+  const c1 = document.getElementById("set-cor1");
+  const c2 = document.getElementById("set-cor2");
+  const c3 = document.getElementById("set-cor3");
+  if (c1) c1.value = cor1;
+  if (c2) c2.value = cor2;
+  if (c3) c3.value = cor3;
+  
+}
+
+function buildWheel(colEl, items, formatter = v => v)
+{
+  colEl.innerHTML = items.map(v => `<div class="wheel-item" data-val="${v}">${formatter(v)}</div>`).join('');
 }

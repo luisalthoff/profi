@@ -171,7 +171,7 @@ function setupAvulsaControls()
     showView("view-agenda");
     renderAgendaTimeline();
 
-    const { data, error } = await sb
+    const { data, error } = await XUPA
       .from("single_classes")
       .insert(newRecord)
       .select()
@@ -215,7 +215,7 @@ function setupAvulsaDeleteModal()
     renderAgendaTimeline();
     renderFechamento();
 
-    const { error } = await sb.from("single_classes").delete().eq("id", id);
+    const { error } = await XUPA.from("single_classes").delete().eq("id", id);
     if (error)
     {
       state.singleClasses = previousSingles;
@@ -354,7 +354,7 @@ function setupClientInfoControls()
     // 2. Sync with Supabase in the background (and rollback on error)
     if (editingId)
     {
-      const { error } = await sb
+      const { error } = await XUPA
         .from("clients")
         .update(payload)
         .eq("id", editingId);
@@ -367,7 +367,7 @@ function setupClientInfoControls()
     }
     else
     {
-      const { data, error } = await sb
+      const { data, error } = await XUPA
         .from("clients")
         .insert(payload)
         .select()
@@ -472,11 +472,11 @@ async function loadAllData()
 {
   try {
     const [setRes, cliRes, logRes, sinRes, payRes] = await Promise.all([
-      sb.from("trainer_settings").select("*").eq("id", 1).single(),
-      sb.from("clients").select("*").order("created_at", { ascending: true }),
-      sb.from("attendance_logs").select("*"),
-      sb.from("single_classes").select("*"),
-      sb.from("payments").select("*"),
+      XUPA.from("trainer_settings").select("*").eq("id", 1).single(),
+      XUPA.from("clients").select("*").order("created_at", { ascending: true }),
+      XUPA.from("attendance_logs").select("*"),
+      XUPA.from("single_classes").select("*"),
+      XUPA.from("payments").select("*"),
     ]);
 
     if (setRes.data) state.settings = { ...state.settings, ...setRes.data };
@@ -775,7 +775,7 @@ function renderClientList()
       state.clients = state.clients.filter(c => c.id !== id);
       renderAll();
 
-      const { error } = await sb.from('clients').delete().eq('id', id);
+      const { error } = await XUPA.from('clients').delete().eq('id', id);
       if (error) {
         state.clients = previousClients;
         renderAll();
@@ -996,7 +996,6 @@ function renderFechamento()
   });
 }
 
-// Start App
 initApp();
 
 
