@@ -203,7 +203,7 @@ Calendar Controls & Collapsible Grid
 }
 .day-cell.today {
   color: var(--cor2);
-  background-color: var(--cor2-text);
+  background-color: cor2-text
 }
 
 .day-cell.selected {

@@ -80,7 +80,7 @@
 .icon-btn, .text-btn {
   background: none;
   border: none;
-  color: var(--cor1-text);
+  color: oklch(from var(--cor1) clamp(0.15, (0.73 - l) * 999, 0.96) 0.02 h);
   font-size: 1.05rem;
   cursor: pointer;
 }
@@ -88,7 +88,7 @@
 .icon-chevron-back {
   background: none;
   border: none;
-  color: var(--cor1-text);
+  color: oklch(from var(--cor1) clamp(0.15, (0.73 - l) * 999, 0.96) 0.02 h);
   font-size: 1.5rem;
   cursor: pointer;
 }
@@ -96,7 +96,7 @@
 .header-mask-icon {
   width: 32px;
   height: 32px;
-  background-color: var(--cor1-text);
+  background-color: oklch(from var(--cor1) clamp(0.15, (0.73 - l) * 999, 0.96) 0.02 h);
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;

@@ -5,8 +5,6 @@
   --cor1: #ff7a01;
   --cor2: #be38f3;
   --cor3: #4e4e4e;
-  --cor1-text: oklch(from var(--cor1) clamp(0.18, (0.75 - l) * 1000, 0.96) 0.03 h);
-  --cor2-text: oklch(from var(--cor2) clamp(0.18, (0.62 - l) * 1000, 0.96) 0.03 h);
   --def-color: #12a1c1;
   --text: #222222;
   --muted: #969696;
@@ -60,7 +58,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {display: none;}
 
 .top-bar h1
 {
-  color: var(--cor1-text);
+  color: oklch(from var(--cor1) clamp(0.15, (0.73 - l) * 999, 0.96) 0.02 h);
   font-size: 1.5rem;
   padding: 20px;
 }
@@ -101,4 +99,51 @@ small {
   margin-top: 0.2rem;
 }
   
+.day-cell.today {
+  color: var(--cor2);
+  background-color: oklch(from var(--cor2) clamp(0.15, ((0.73 - l)) * 999, 0.96) 0.02 h);
+}
 
+.day-cell.selected {
+  background: var(--cor2);
+  color: oklch(from var(--cor2) clamp(0.15, ((0.73 - l)) * 999, 0.96) 0.02 h);
+}
+
+.day-pill-btn.active {
+  background: var(--cor2);
+  color: oklch(from var(--cor2) clamp(0.15, ((0.73 - l)) * 999, 0.96) 0.02 h);
+}
+
+.seg-btn.active {
+  background: var(--cor2);
+  color: oklch(from var(--cor2) clamp(0.15, ((0.73 - l)) * 999, 0.96) 0.02 h);
+}
+
+.input-cor {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.form-input, .form-row-split, .settings-row {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.form-row-split, .settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.settings-row.clickable {
+  cursor: pointer;
+  text-align: left;
+}

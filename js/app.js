@@ -449,24 +449,99 @@ function setupFechamentoControls()
 
 function setupAjustesControls()
 {
-  ["cor1", "cor2", "cor3"].forEach((key) => 
+  for (const cor of CORES) 
+  {
+    const input = document.getElementById(`set-${cor}`);
+    if (!input) return; 
+    
+    input.addEventListener("input", () => 
     {
-      const input = document.getElementById(`set-${key}`);
-      if (!input) return;
+      state.settings[cor] = input.value;
+      document.documentElement.style.setProperty(`--${cor}`, input.value);
+    });
 
-      input.addEventListener("input", (e) => 
-      {
-        const val = e.target.value;
-        state.settings[key] = val;
-        applyThemeColors();
-      });
-
-      input.addEventListener("change", (e) => 
-      {
-        saveSettings({ [key]: e.target.value });
-      });
+    input.addEventListener("change", (e) => 
+    {
+      saveSettings({ [cor]: e.target.value });
+    });
+  }
+  
+  document.getElementById("set-duration-btn").addEventListener("click", (e) => {
+    const next = Number(state.settings.class_duration) === 60 ? 45 : 60;
+    e.target.textContent = next;
+    saveSettings({ class_duration: next });
+    renderAgendaTimeline();
   });
+
+  document.getElementById("set-weekends").addEventListener("change", (e) => {
+    saveSettings({ show_weekends: e.target.checked });
+    renderCalendar();
+    renderClientList();
+  });
+
+  document
+    .getElementById("set-trainer-name")
+    .addEventListener("change", (e) => {
+      saveSettings({ trainer_name: e.target.value.trim() });
+    });
+
+  // Message Editors
+  const modal = document.getElementById("msg-modal");
+  const textarea = document.getElementById("msg-modal-textarea");
+
+  document
+    .getElementById("btn-edit-msg-fechamento")
+    .addEventListener("click", () => {
+      state.activeMsgKey = "fechamento_msg";
+      document.getElementById("msg-modal-title").textContent =
+        "Texto Fechamento";
+      textarea.value = state.settings.fechamento_msg;
+      modal.classList.remove("hidden");
+    });
+
+  document
+    .getElementById("btn-edit-msg-aniversario")
+    .addEventListener("click", () => {
+      state.activeMsgKey = "birthday_msg";
+      document.getElementById("msg-modal-title").textContent =
+        "Texto Aniversários";
+      textarea.value = state.settings.birthday_msg;
+      modal.classList.remove("hidden");
+    });
+
+  document
+    .getElementById("btn-close-msg-modal")
+    .addEventListener("click", () => modal.classList.add("hidden"));
+
+  document
+    .getElementById("btn-save-msg-modal")
+    .addEventListener("click", () => {
+      if (state.activeMsgKey)
+        saveSettings({ [state.activeMsgKey]: textarea.value });
+      modal.classList.add("hidden");
+    });
+
+  const resetColorsBtn = document.getElementById("btn-reset-colors");
+  if (resetColorsBtn)
+  {
+    resetColorsBtn.addEventListener("click", async () =>
+    {
+      const root = document.documentElement.style;
+      ["--cor1", "--cor1-text", "--cor2", "--cor2-text", "--cor3"].forEach(
+        (prop) => {
+          root.removeProperty(prop);
+        },
+      );
+      state.settings = { ...state.settings, ...DEFAULT_COLORS };
+      applyThemeColors();
+      await saveSettings(DEFAULT_COLORS);
+    });
+  }
 }
+
+
+
+
 
 async function loadAllData()
 {
