@@ -17,8 +17,6 @@ async function initApp()
   renderAll();
 }
 
-// Start App
-initApp();
 
  
 function populatePriceSelects()
@@ -238,8 +236,8 @@ function setupClientInfoControls()
   colorInput.addEventListener("input", (e) =>
   {
     state.cardColor = e.target.value;
-    colorBtn.style.background = state.cardColor;
-    foto.style.background = state.cardColor;
+    colorBtn.style.background = state.selectedColor;
+    foto.style.background = state.selectedColor;
   });
 
   const phoneInput = document.getElementById("info-phone");
@@ -330,7 +328,7 @@ function setupClientInfoControls()
       country_code: state.selectedCountry.code,
       phone: document.getElementById("info-phone").value.trim(),
       hourly_rate: Number(document.getElementById("info-rate").value),
-      card_color: state.cardColor,
+      card_color: state.selectedColor,
       weekly_schedule,
     };
 
@@ -999,6 +997,10 @@ function renderFechamento()
     });
   });
 }
+
+// Start App
+initApp();
+
 
     
 /*    
