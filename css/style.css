@@ -7,7 +7,7 @@
   --cor3: #4e4e4e;
   --cor1-text: oklch(from var(--cor1) clamp(0.18, (0.75 - l) * 1000, 0.96) 0.03 h);
   --cor2-text: oklch(from var(--cor2) clamp(0.18, (0.62 - l) * 1000, 0.96) 0.03 h);
-  --selected-color: #12a1c1;
+  --def-color: #12a1c1;
   --text: #222222;
   --muted: #969696;
   --border: #e5e5ea;

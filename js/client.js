@@ -10,14 +10,14 @@ function openInfoScreen(clientId = null)
   document.getElementById('info-phone').value = client ? applyPhoneMask(client.phone || '', matchedCountry.mask) : '';
   document.getElementById('country-dropdown').classList.add('hidden');
   document.getElementById('info-rate').value = client ? client.hourly_rate : state.settings.default_price;
-  state.selectedColor = client ? client.card_color : '#00B2E3';
-  setCssSelectedColor(client ? client.card_color : getCssSelectedColor());
+  state.cardColor = client ? client.card_color : '#00B2E3';
+  setCardColor(client ? client.card_color : getCardColor());
 
   const colorInput = document.getElementById('info-color-input');
   const colorBtn = document.getElementById('info-color-btn');
-  colorInput.value = state.selectedColor;
-  colorBtn.style.background = state.selectedColor;
-  foto.style.background = state.selectedColor;
+  colorInput.value = state.cardColor;
+  colorBtn.style.background = state.cardColor;
+  foto.style.background = state.cardColor;
 
   const days = state.settings.show_weekends ? ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM'] : ['SEG', 'TER', 'QUA', 'QUI', 'SEX'];
   const sched = client?.weekly_schedule || {};

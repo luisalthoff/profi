@@ -237,9 +237,9 @@ function setupClientInfoControls()
   const colorBtn = document.getElementById("info-color-btn");
   colorInput.addEventListener("input", (e) =>
   {
-    state.selectedColor = e.target.value;
-    colorBtn.style.background = state.selectedColor;
-    foto.style.background = state.selectedColor;
+    state.cardColor = e.target.value;
+    colorBtn.style.background = state.cardColor;
+    foto.style.background = state.cardColor;
   });
 
   const phoneInput = document.getElementById("info-phone");
@@ -330,7 +330,7 @@ function setupClientInfoControls()
       country_code: state.selectedCountry.code,
       phone: document.getElementById("info-phone").value.trim(),
       hourly_rate: Number(document.getElementById("info-rate").value),
-      card_color: state.selectedColor,
+      card_color: state.cardColor,
       weekly_schedule,
     };
 

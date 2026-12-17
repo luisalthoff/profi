@@ -107,7 +107,7 @@ const state =
   viewMonth: TODAY.getMonth(),
   isCalendarCollapsed: false,
   editingClientId: null,
-  selectedColor: getCssSelectedColor(),
+  cardColor: getCardColor(),
   fechamentoMode: "mes",
   fechamentoMonth: TODAY.getMonth(),
   fechamentoYear: TODAY.getFullYear(),
