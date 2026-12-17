@@ -466,8 +466,7 @@ function setupAjustesControls()
         saveSettings({ [key]: e.target.value });
       });
   });
-
-
+}
 
 async function loadAllData()
 {
