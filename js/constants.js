@@ -143,6 +143,13 @@ function setCardColor(color)
 }
 
 
+function syncColorsToCSS() {
+  for (const cor of CORES) {
+    document.documentElement.style.setProperty(`--${cor}`, state.settings[cor]);
+    //document.getElementById(`set-${cor}`).value = state.settings[cor];
+  }
+}
+
 /*
 function applyThemeColors() {
   const root = document.documentElement.style;

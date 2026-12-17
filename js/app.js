@@ -458,6 +458,8 @@ function setupAjustesControls()
     {
       state.settings[cor] = input.value;
       document.documentElement.style.setProperty(`--${cor}`, input.value);
+      document.documentElement.style.setProperty(`--${cor}`, state.settings[cor]);
+
     });
 
     input.addEventListener("change", (e) => 
@@ -578,7 +580,6 @@ function syncAjustesUI()
   document.getElementById("set-duration-btn").textContent = state.settings.class_duration;
   document.getElementById("set-weekends").checked = state.settings.show_weekends;
   document.getElementById("set-trainer-name").value = state.settings.trainer_name;
-  applyThemeColors();
 }
 
 function renderCalendar()
