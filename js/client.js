@@ -9,7 +9,6 @@ function openInfoScreen(clientId = null)
   document.getElementById('info-name').value = client ? client.name : '';
   document.getElementById('info-phone').value = client ? applyPhoneMask(client.phone || '', matchedCountry.mask) : '';
   document.getElementById('country-dropdown').classList.add('hidden');
-  document.getElementById('info-rate').value = client ? client.hourly_rate : state.settings.default_price;
   state.cardColor = client ? client.card_color : '#00B2E3';
   setCardColor(client ? client.card_color : getCardColor());
 
