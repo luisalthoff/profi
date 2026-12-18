@@ -16,8 +16,6 @@ async function initApp()
   await loadAllData();
   renderAll();
 }
-
-
  
 function populatePriceSelects()
 {
@@ -27,7 +25,8 @@ function populatePriceSelects()
     options.push(`<option value="${p}">R$ ${p}</option>`);
   }
   document.getElementById('info-rate').innerHTML = options.join('');
-  document.getElementById('set-default-rate').innerHTML = options.join('');
+  const p = document.getElementById('set-default-rate');
+  setWheelValue(p, WHEEL_PRICES, Number(state.settings.default_price) || 150);
 } 
 
 function setupNavigation() 
@@ -570,7 +569,7 @@ function renderAll() {
   syncAjustesUI();
   renderCalendar();
   renderAgendaTimeline();
-  renderClientesList();
+  renderClientList();
   renderFechamento();
 }
 
