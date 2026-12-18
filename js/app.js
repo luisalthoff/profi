@@ -1071,18 +1071,6 @@ function renderFechamento()
   });
 }
 
-initApp();
-
-
-
-
-
-
-
-
-
-
-
 
 // ============================= UTILS ================================== 
 
@@ -1186,3 +1174,4 @@ function applyPhoneMask(rawValue, mask)
   return result;
 }
 
+initApp();
