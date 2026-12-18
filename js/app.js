@@ -5,14 +5,12 @@
     
 async function initApp() 
 {
-  populatePriceSelects();
+  //populatePriceSelects();
   setupNavigation();
   setupAgendaControls();
   setupAvulsaControls();
   setupAvulsaDeleteModal();
-  //setupClientInfoControls();
-   document.getElementById("btn-add-client").addEventListener("click", () => openInfoScreen(null));
-
+  setupClientInfoControls();
   setupFechamentoControls();
   setupAjustesControls();
   await loadAllData();
@@ -22,7 +20,7 @@ async function initApp()
 function populatePriceSelects()
 {
   const options = [];
-  for (let p = 50; p <= 400; p += 10)
+  for (let p = 50; p <= 1000; p += 5)
   {
     options.push(`<option value="${p}">R$ ${p}</option>`);
   }
@@ -229,12 +227,19 @@ function setupAvulsaDeleteModal()
 
 function setupClientInfoControls()
 {
-  
-  document.getElementById("btn-add-client").addEventListener("click", () => openInfoScreen(null));
+  document.getElementById("btn-add-client").addEventListener("click", () => showView('view-info'));
+  populatePriceSelects();
 
-  //const foto = document.getElementById("info-foto");
-  //const colorInput = document.getElementById("info-color-input");
-  //const colorBtn = document.getElementById("info-color-btn");
+  const foto = document.getElementById("info-foto");
+  const colorInput = document.getElementById("info-color-input");
+  const colorBtn = document.getElementById("info-color-btn");
+  const phoneInput = document.getElementById("info-phone");
+  const flagBtn = document.getElementById("info-flag-btn");
+  const countryDropdown = document.getElementById("country-dropdown");
+  const timeModal = document.getElementById("time-wheel-modal");
+  const sharedWheelCol = document.getElementById("shared-day-wheel-col");
+  
+  //================== CORES ======================
   colorInput.addEventListener("input", (e) =>
   {
     state.cardColor = e.target.value;
@@ -242,14 +247,8 @@ function setupClientInfoControls()
     foto.style.background = state.selectedColor;
   });
 
-  const phoneInput = document.getElementById("info-phone");
-  const flagBtn = document.getElementById("info-flag-btn");
-  const countryDropdown = document.getElementById("country-dropdown");
-
-  phoneInput.addEventListener("input", () =>
-  {
-    phoneInput.value = applyPhoneMask(phoneInput.value, state.selectedCountry.mask,);
-  });
+  //================= FONE ===================
+  phoneInput.addEventListener("input", () => {phoneInput.value = applyPhoneMask(phoneInput.value, state.selectedCountry.mask,);});
 
   flagBtn.addEventListener("click", (e) =>
   {
@@ -258,20 +257,12 @@ function setupClientInfoControls()
     countryDropdown.classList.toggle("hidden");
   });
 
-  document.addEventListener("click", (e) =>
-  {
-    if (!e.target.closest(".phone-row-wrap"))
-    {
-      countryDropdown.classList.add("hidden");
-    }
-  });
+  document.addEventListener("click", (e) => {if (!e.target.closest(".phone-row-wrap")){countryDropdown.classList.add("hidden");}});
 
-  // POP-UP TIME PICKER
-  const timeModal = document.getElementById("time-wheel-modal");
-  const sharedWheelCol = document.getElementById("shared-day-wheel-col");
+  //================= POP-UP TIME WHEEL ===================
   buildWheel(sharedWheelCol, WHEEL_TIMES);
 
-  // Update the active row's time live as the wheel rolls
+  // Update outside time when wheel rolls
   sharedWheelCol.addEventListener("scroll", () =>
   {
     if (!state.activeScheduleRow) return;
@@ -284,7 +275,7 @@ function setupClientInfoControls()
     highlightCenterWheelItem(sharedWheelCol, picked);
   });
 
-  // Tapping outside closes the modal and resets the badge color back to var(--text)
+  // Tapping outside closes it
   timeModal.addEventListener("click", (e) =>
   {
     if (e.target === timeModal)
@@ -299,8 +290,8 @@ function setupClientInfoControls()
     }
   });
 
-  // Auto-save when '<' is tapped if name is present; discard all changes if name is empty
-  document.getElementById("btn-back-info").addEventListener("click", async () =>
+  //================= *S A V E*   IF BACK BTN IS CLICKED ===================
+   document.getElementById("btn-back-info").addEventListener("click", async () =>
   {
     const name = document.getElementById("info-name").value.trim();
 
@@ -324,7 +315,7 @@ function setupClientInfoControls()
       }
     });
 
-    const payload =
+    const salvaDados =
     {
       name,
       country_code: state.selectedCountry.code,
@@ -344,9 +335,9 @@ function setupClientInfoControls()
     {
       const idx = state.clients.findIndex((c) => c.id === editingId);
       if (idx >= 0)
-        state.clients[idx] = { ...state.clients[idx], ...payload };
+        state.clients[idx] = { ...state.clients[idx], ...salvaDados };
     } else {
-      state.clients.push({ id: tempId, ...payload });
+      state.clients.push({ id: tempId, ...salvaDados });
     }
 
     state.editingClientId = null;
@@ -358,7 +349,7 @@ function setupClientInfoControls()
     {
       const { error } = await XUPA
         .from("clients")
-        .update(payload)
+        .update(salvaDados)
         .eq("id", editingId);
       if (error)
       {
@@ -371,9 +362,10 @@ function setupClientInfoControls()
     {
       const { data, error } = await XUPA
         .from("clients")
-        .insert(payload)
+        .insert(salvaDados)
         .select()
         .single();
+        
       if (error)
       {
         state.clients = previousClients;

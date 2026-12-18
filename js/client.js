@@ -30,6 +30,7 @@ function highlightCenterWheelItem(colEl, activeVal)
 
 function openInfoScreen(clientId = null)
 {
+  
   state.editingClientId = clientId;
   const client = clientId ? state.clients.find(c => c.id === clientId) : null;
   const foto = document.getElementById('info-foto');
