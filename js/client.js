@@ -1,3 +1,33 @@
+function openDayTimeWheel(row)
+{
+  // Remove highlight from any previously active badge first
+  document.querySelectorAll('.day-time-badge.editing').forEach(b => b.classList.remove('editing'));
+
+  state.activeScheduleRow = row;
+  const dayName = row.dataset.day;
+  const currentTime = row.dataset.time || '12:00';
+
+  const badge = row.querySelector('.day-time-badge');
+  if (badge) badge.classList.add('editing');
+
+  const timeModal = document.getElementById('time-wheel-modal');
+  const sharedWheelCol = document.getElementById('shared-day-wheel-col');
+
+  timeModal.classList.remove('hidden');
+  requestAnimationFrame(() => {
+    setWheelValue(sharedWheelCol, WHEEL_TIMES, currentTime, 36);
+    highlightCenterWheelItem(sharedWheelCol, currentTime);
+  });
+}
+
+function highlightCenterWheelItem(colEl, activeVal)
+{
+  colEl.querySelectorAll('.wheel-item').forEach(item => {
+    item.classList.toggle('active-slot', item.dataset.val === activeVal);
+  });
+}
+
+
 function openInfoScreen(clientId = null)
 {
   state.editingClientId = clientId;
@@ -52,3 +82,4 @@ function openInfoScreen(clientId = null)
 
   showView('view-info');
 }
+
